@@ -1,23 +1,14 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" width="800" height="600">
-  <defs>
-    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="#7c3aed"/>
-      <stop offset="50%" stop-color="#e11d48"/>
-      <stop offset="100%" stop-color="#f59e0b"/>
-    </linearGradient>
-  </defs>
-  <rect width="800" height="600" fill="url(#bg)"/>
-  <g fill="#ffffff" opacity="0.18">
-    <circle cx="120" cy="100" r="70"/>
-    <circle cx="680" cy="140" r="90"/>
-    <circle cx="200" cy="500" r="110"/>
-    <circle cx="700" cy="500" r="60"/>
-    <circle cx="420" cy="80" r="40"/>
-    <circle cx="520" cy="520" r="50"/>
+  <rect width="800" height="600" fill="#ebe8e2"/>
+  <rect x="24" y="24" width="752" height="552" fill="none" stroke="#c6c2ba" stroke-width="1"/>
+  <line x1="24" y1="300" x2="776" y2="300" stroke="#c6c2ba" stroke-width="1" stroke-dasharray="4 6"/>
+  <line x1="400" y1="24" x2="400" y2="576" stroke="#c6c2ba" stroke-width="1" stroke-dasharray="4 6"/>
+  <g fill="#5f5c57" font-family="Georgia, 'Times New Roman', serif">
+    <text x="400" y="285" text-anchor="middle" font-size="34" letter-spacing="6">ABBILDUNG</text>
+    <text x="400" y="335" text-anchor="middle" font-size="18" letter-spacing="4" fill="#918d86">NICHT HINTERLEGT</text>
   </g>
-  <g transform="translate(400 260)">
-    <text x="0" y="0" text-anchor="middle" font-size="130">🤪</text>
-    <text x="0" y="110" text-anchor="middle" fill="#ffffff" font-family="system-ui, -apple-system, sans-serif" font-size="42" font-weight="800">Bild hier einsetzen</text>
-    <text x="0" y="165" text-anchor="middle" fill="#ffffff" opacity="0.85" font-family="system-ui, -apple-system, sans-serif" font-size="24">images/ Ordner · memes.js anpassen</text>
+  <g fill="#918d86" font-family="Helvetica, Arial, sans-serif" font-size="12" letter-spacing="3">
+    <text x="48" y="548">ARCHIV</text>
+    <text x="752" y="548" text-anchor="end">PLATZHALTER</text>
   </g>
 </svg>

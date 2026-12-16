@@ -1,98 +1,98 @@
 // ============================================================
-// HIER KOMMEN DEINE MEMES REIN
+// INHALTE - hier die Eintraege hinterlegen
 // ============================================================
 //
-// 1. Bild in den Ordner "images/" legen (z.B. images/meme-01.jpg)
-// 2. Unten einen Eintrag hinzufuegen
-// 3. Speichern, committen, pushen. Fertig.
+// 1. Bild in den Ordner "images/" ablegen (z. B. images/2026-12-16-kueche.jpg)
+// 2. Unten einen Eintrag anlegen
+// 3. Speichern, committen, pushen. Nach ca. 1 Minute live.
 //
-// Felder:
-//   image     : Pfad zum Bild (relativ zum Projekt)
-//   title     : Ueberschrift
-//   caption   : Der lustige Kommentar
-//   category  : Kategorie (siehe CATEGORIES unten)
-//   date      : optional, Format "YYYY-MM-DD"
+// Felder pro Eintrag:
+//   image     Pfad zum Bild, relativ zum Projekt
+//   title     Ueberschrift
+//   caption   Beschreibung / Kommentar
+//   category  muss zu einer id aus CATEGORIES passen
+//   date      optional, Format "JJJJ-MM-TT"
 //
-// Beispiele findest du unten. Loeschen oder behalten, wie du magst.
+// Die Beispielpaare unten sind Platzhalter und duerfen geloescht werden.
 // ============================================================
 
 const SITE = {
-  title: "Geschwister Memes",
-  tagline: "Die inoffizielle Meme-Zentrale der Familie. Betreten auf eigene Gefahr.",
-  author: "Dein Name hier",
+  title: "Geschwisterarchiv",
+  tagline: "Dokumentation familiärer Begebenheiten. Lückenlos, soweit bekannt.",
+  author: "Redaktion des Hauses",
 };
 
 const CATEGORIES = [
-  { id: "alle",         label: "Alle",         emoji: "✨" },
-  { id: "verdacht",     label: "Verdächtig",   emoji: "🕵️" },
-  { id: "legendär",     label: "Legendär",     emoji: "👑" },
-  { id: "fail",         label: "Fail",         emoji: "💥" },
-  { id: "familie",      label: "Familie",      emoji: "🏠" },
-  { id: "klassiker",    label: "Klassiker",    emoji: "♻️" },
+  { id: "alle",        label: "Alle" },
+  { id: "beobachtung", label: "Beobachtung" },
+  { id: "vorfall",     label: "Vorfall" },
+  { id: "haushalt",    label: "Haushalt" },
+  { id: "wiederholung",label: "Wiederholung" },
+  { id: "sonderfall",  label: "Sonderfall" },
 ];
 
 const MEMES = [
   {
     image: "images/platzhalter.svg",
-    title: "Wenn Papa fragt, wer das Geschirr nicht gespült hat",
-    caption: "Ich war's nicht. Definitiv nicht. Ich war im Ausland.",
-    category: "verdacht",
+    title: "Vorfall in der Küche, unbekannte Uhrzeit",
+    caption: "Geschirrspüle nicht in Betrieb genommen. Täterlage ungeklärt. Verdächtige schweigen.",
+    category: "vorfall",
     date: "2026-12-01",
   },
   {
     image: "images/platzhalter.svg",
-    title: "Montagmorgen",
-    caption: "Noch 5 Minuten. (Drei Stunden spaeter.)",
-    category: "fail",
+    title: "Beobachtung: Kühlschrank, 23:40 Uhr",
+    caption: "Restliche Nutella ohne dokumentierte Zustimmung entnommen. Protokoll lückenhaft.",
+    category: "beobachtung",
     date: "2026-12-02",
   },
   {
     image: "images/platzhalter.svg",
-    title: "Wenn jemand den letzten Kuchen nimmt",
-    caption: "Das ist kein Fehler. Das ist eine Kriegserklaerung.",
-    category: "legendär",
+    title: "Haushaltsführung, Montag",
+    caption: "Angekündigt: fünf Minuten. Festgestellt: drei Stunden. Abweichung akzeptiert.",
+    category: "haushalt",
     date: "2026-12-03",
   },
   {
     image: "images/platzhalter.svg",
-    title: "Mama sagt 'nur mal schnell'",
-    caption: "Spoiler: Es war nicht nur mal schnell.",
-    category: "familie",
+    title: "Wiederholungsfall, Fernbedienung",
+    caption: "Teilhabende konnten sich nicht einigen. Diplomatischer Kontakt abgebrochen.",
+    category: "wiederholung",
     date: "2026-12-04",
   },
   {
     image: "images/platzhalter.svg",
-    title: "Der letzte Rest Nutella im Glas",
-    caption: "Verdaechtige Schweigezone am Fruehstueckstisch.",
-    category: "klassiker",
+    title: "Sonderfall: Familienaufnahme 2010",
+    caption: "Beteiligte haben sich verändert. Die Kamera blieb unverändert. Anhang einsehbar.",
+    category: "sonderfall",
     date: "2026-12-05",
   },
   {
     image: "images/platzhalter.svg",
-    title: "Familienfoto 2010",
-    caption: "Wir haben uns alle veraendert. Ausser der Kamera.",
-    category: "familie",
+    title: "Beobachtung, Sonntag 11:45 Uhr",
+    caption: "Haushaltsangehörige durchgehend aktiv. Eine Person ohne Aktivitätsnachweis.",
+    category: "beobachtung",
     date: "2026-12-06",
   },
   {
     image: "images/platzhalter.svg",
-    title: "Geschwister streiten um die Fernbedienung",
-    caption: "Diplomatie hat hier keine Chance.",
-    category: "fail",
+    title: "Vorfall, letzter Kuchen",
+    caption: "Bestand ohne Vorwarnung aufgebraucht. Hausinterne Rechtslage ungeklärt.",
+    category: "vorfall",
     date: "2026-12-07",
   },
   {
     image: "images/platzhalter.svg",
-    title: "Wenn du dachtest, du bist der Liebling",
-    caption: "Ueberpruefe deine Quellen.",
-    category: "verdacht",
+    title: "Wiederholungsfall, Weckdienst",
+    caption: "Mehrfache Erinnerungen ohne sichtbare Wirkung. Verfahren bleibt offen.",
+    category: "wiederholung",
     date: "2026-12-08",
   },
   {
     image: "images/platzhalter.svg",
-    title: "Sonntag um 11:45 Uhr",
-    caption: "Alle wach ausser einer Person. Ihr wisst wer.",
-    category: "klassiker",
+    title: "Sonderfall: vermeintlicher Liebling",
+    caption: "Behauptung ohne Quellenlage. Empfehlung: Einordnung vorerst zurückhalten.",
+    category: "sonderfall",
     date: "2026-12-09",
   },
 ];

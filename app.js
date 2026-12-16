@@ -1,29 +1,28 @@
 // ============================================================
-// Geschwister Memes - App Logik
-// Rendering, Filter, Lightbox, Zufall, Dark Mode
+// Geschwisterarchiv - Anwendungslogik
+// Filter, Raster, Lupa (Lightbox), Zufall, Farbschema
 // ============================================================
 
 (function () {
   "use strict";
 
-  // ---------- State ----------
   const state = {
     filter: "alle",
     index: 0,
     visible: [],
   };
 
-  // ---------- DOM ----------
   const $ = (sel) => document.querySelector(sel);
   const els = {
-    grid: $("#meme-grid"),
+    grid: $("#grid"),
     filters: $("#filters"),
     empty: $("#empty-state"),
-    count: $("#meme-count"),
+    count: $("#entry-count"),
     randomBtn: $("#random-btn"),
     themeToggle: $("#theme-toggle"),
-    themeIcon: $(".theme-icon"),
+    themeLabel: $(".theme-label"),
     lightbox: $("#lightbox"),
+    lbIndex: $("#lightbox-index"),
     lbImg: $("#lightbox-img"),
     lbTitle: $("#lightbox-title"),
     lbCaption: $("#lightbox-caption"),
@@ -34,28 +33,30 @@
     lbNext: $("#lightbox-next"),
   };
 
-  // ---------- Theme ----------
+  // ---------- Farbschema ----------
   function initTheme() {
-    const stored = localStorage.getItem("gm-theme");
+    const stored = localStorage.getItem("ga-theme");
     const prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
-    const theme = stored || (prefersDark ? "dark" : "light");
-    applyTheme(theme);
+    applyTheme(stored || (prefersDark ? "dark" : "light"));
+
     els.themeToggle.addEventListener("click", () => {
       const next = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
       applyTheme(next);
-      localStorage.setItem("gm-theme", next);
+      localStorage.setItem("ga-theme", next);
     });
   }
 
   function applyTheme(theme) {
     document.documentElement.dataset.theme = theme;
-    if (els.themeIcon) els.themeIcon.textContent = theme === "dark" ? "☀️" : "🌙";
+    if (els.themeLabel) {
+      els.themeLabel.textContent = theme === "dark" ? "Hell" : "Dunkel";
+    }
   }
 
-  // ---------- Helpers ----------
+  // ---------- Helfer ----------
   function categoryLabel(id) {
     const c = CATEGORIES.find((x) => x.id === id);
-    return c ? `${c.emoji} ${c.label}` : id;
+    return c ? c.label : id;
   }
 
   function formatDate(iso) {
@@ -79,7 +80,11 @@
     })[ch]);
   }
 
-  // ---------- Filters ----------
+  function entryNumber(index) {
+    return String(index + 1).padStart(3, "0");
+  }
+
+  // ---------- Filter ----------
   function renderFilters() {
     els.filters.innerHTML = "";
     CATEGORIES.forEach((cat) => {
@@ -89,10 +94,10 @@
 
       const btn = document.createElement("button");
       btn.type = "button";
-      btn.className = "chip";
+      btn.className = "filter-btn";
       btn.dataset.category = cat.id;
       btn.setAttribute("aria-pressed", String(cat.id === state.filter));
-      btn.innerHTML = `${escapeHtml(cat.emoji)} ${escapeHtml(cat.label)} <span class="chip-count">(${count})</span>`;
+      btn.innerHTML = `${escapeHtml(cat.label)}<span class="count">${count}</span>`;
       btn.addEventListener("click", () => {
         state.filter = cat.id;
         renderFilters();
@@ -102,7 +107,7 @@
     });
   }
 
-  // ---------- Grid ----------
+  // ---------- Raster ----------
   function renderGrid() {
     state.visible = state.filter === "alle"
       ? MEMES.slice()
@@ -119,18 +124,17 @@
 
     state.visible.forEach((meme, i) => {
       const card = document.createElement("article");
-      card.className = "meme-card";
+      card.className = "card";
       card.tabIndex = 0;
       card.setAttribute("role", "button");
       card.setAttribute("aria-label", `${meme.title} öffnen`);
-      card.style.animationDelay = `${Math.min(i * 40, 400)}ms`;
 
       const media = document.createElement("div");
-      media.className = "meme-media";
+      media.className = "card-media";
 
       const img = document.createElement("img");
       img.src = meme.image || "";
-      img.alt = meme.title || "Meme";
+      img.alt = meme.title || "Abbildung";
       img.loading = i < 6 ? "eager" : "lazy";
       img.addEventListener("error", () => {
         media.innerHTML = "";
@@ -138,27 +142,32 @@
       });
       media.appendChild(img);
 
-      const badge = document.createElement("span");
-      badge.className = "meme-badge";
-      badge.textContent = categoryLabel(meme.category);
-      media.appendChild(badge);
-
       const body = document.createElement("div");
-      body.className = "meme-body";
+      body.className = "card-body";
 
-      const h2 = document.createElement("h2");
-      h2.className = "meme-title";
-      h2.textContent = meme.title || "(ohne Titel)";
+      const kicker = document.createElement("p");
+      kicker.className = "kicker";
+      kicker.textContent = categoryLabel(meme.category);
 
-      const cap = document.createElement("p");
-      cap.className = "meme-caption";
-      cap.textContent = meme.caption || "";
+      const title = document.createElement("h2");
+      title.className = "card-title";
+      title.textContent = meme.title || "(ohne Titel)";
 
-      const meta = document.createElement("p");
-      meta.className = "meme-meta";
-      meta.textContent = formatDate(meme.date);
+      const caption = document.createElement("p");
+      caption.className = "card-caption";
+      caption.textContent = meme.caption || "";
 
-      body.append(h2, cap, meta);
+      const meta = document.createElement("div");
+      meta.className = "card-meta";
+      const num = document.createElement("span");
+      num.className = "num";
+      num.textContent = `Nr. ${entryNumber(i)}`;
+      const date = document.createElement("span");
+      date.className = "num";
+      date.textContent = formatDate(meme.date);
+      meta.append(num, date);
+
+      body.append(kicker, title, caption, meta);
       card.append(media, body);
 
       card.addEventListener("click", () => openLightbox(i));
@@ -175,14 +184,14 @@
 
   function buildFallback(meme) {
     const wrap = document.createElement("div");
-    wrap.className = "meme-fallback";
-    const emoji = document.createElement("div");
-    emoji.className = "meme-fallback-emoji";
-    emoji.textContent = "🖼️";
+    wrap.className = "card-fallback";
+    const mark = document.createElement("div");
+    mark.className = "card-fallback-mark";
+    mark.textContent = "§";
     const text = document.createElement("div");
-    text.className = "meme-fallback-text";
-    text.textContent = meme.title || "Bild fehlt";
-    wrap.append(emoji, text);
+    text.className = "card-fallback-text";
+    text.textContent = meme.title || "Abbildung nicht hinterlegt";
+    wrap.append(mark, text);
     return wrap;
   }
 
@@ -203,8 +212,9 @@
   function updateLightbox() {
     const meme = state.visible[state.index];
     if (!meme) return;
+    els.lbIndex.textContent = `Eintrag Nr. ${entryNumber(state.index)} von ${state.visible.length}`;
     els.lbImg.src = meme.image || "";
-    els.lbImg.alt = meme.title || "Meme";
+    els.lbImg.alt = meme.title || "Abbildung";
     els.lbTitle.textContent = meme.title || "";
     els.lbCaption.textContent = meme.caption || "";
     els.lbCategory.textContent = categoryLabel(meme.category);
@@ -218,14 +228,14 @@
     updateLightbox();
   }
 
-  // ---------- Random ----------
+  // ---------- Zufall ----------
   function openRandom() {
-    if (MEMES.length === 0) return;
+    if (state.visible.length === 0) return;
     const idx = Math.floor(Math.random() * state.visible.length);
     openLightbox(idx);
   }
 
-  // ---------- Events ----------
+  // ---------- Ereignisse ----------
   function bindEvents() {
     els.randomBtn.addEventListener("click", openRandom);
     els.lbClose.addEventListener("click", closeLightbox);
@@ -244,7 +254,7 @@
     });
   }
 
-  // ---------- Site Config ----------
+  // ---------- Seitentexte ----------
   function applySiteConfig() {
     if (typeof SITE === "undefined") return;
     if (SITE.title) {
@@ -262,7 +272,7 @@
     }
   }
 
-  // ---------- Init ----------
+  // ---------- Start ----------
   function init() {
     if (typeof MEMES === "undefined" || !Array.isArray(MEMES)) {
       console.error("memes.js fehlt oder MEMES ist kein Array.");

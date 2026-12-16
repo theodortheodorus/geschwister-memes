@@ -1,62 +1,60 @@
-# Geschwister Memes
+# Geschwisterarchiv
 
-Die inoffizielle Meme-Zentrale der Familie. Statische Seite, kein Tracking,
-keine Cookies, kein Build-Schritt.
+Statische Website zur Dokumentation familiärer Begebenheiten.
+Kein Build-Schritt, kein Tracking, keine externen Abhängigkeiten.
 
-## Live
-
-https://theodortheodorus.github.io/geschwister-memes/
+**Live:** https://theodortheodorus.github.io/geschwister-memes/
 
 ## Struktur
 
 ```
-index.html     Grundgeruest
-style.css      Design (Light + Dark)
-app.js         Logik (Filter, Lightbox, Zufall)
-memes.js       <<< HIER Inhalte aendern
-images/        <<< HIER Bilder ablegen
+index.html    Grundgerüst
+style.css     Editorial-Design (Hell / Dunkel)
+app.js        Logik (Filter, Lupa, Zufall)
+memes.js      Inhalte  ← hier ändern
+images/       Abbildungen ← hier ablegen
 ```
 
-## Neues Meme hinzufuegen
+## Neuen Eintrag anlegen
 
-1. Bild in `images/` kopieren, z.B. `images/meme-10.jpg`
-2. In `memes.js` einen Eintrag ergaenzen:
+1. Bild nach `images/` kopieren, z. B. `images/2026-12-16-kueche.jpg`
+2. In `memes.js` im Array `MEMES` ergänzen:
 
 ```js
 {
-  image: "images/meme-10.jpg",
-  title: "Ueberschrift",
-  caption: "Der lustige Kommentar",
-  category: "fail",          // verdacht | legendär | fail | familie | klassiker
+  image: "images/2026-12-16-kueche.jpg",
+  title: "Überschrift",
+  caption: "Beschreibung oder Kommentar",
+  category: "vorfall",
   date: "2026-12-16",
 },
 ```
 
-3. Speichern, committen, pushen:
+3. Veröffentlichen:
 
 ```bash
 git add .
-git commit -m "Neues Meme"
+git commit -m "Neuer Eintrag: <kurzer Titel>"
 git push
 ```
 
-Nach ca. 1 Minute ist die Seite aktualisiert.
+Nach ca. einer Minute ist die Seite aktualisiert.
 
-## Kategorien anpassen
+## Kategorien ändern
 
-In `memes.js` das Array `CATEGORIES` aendern. Jede Kategorie braucht
-`id`, `label` und `emoji`. Neue Kategorien funktionieren sofort, solange
-die `category` der Memes zur `id` passt.
+In `memes.js` das Array `CATEGORIES` anpassen. Jede Kategorie braucht
+eine eindeutige `id` und ein `label`. Neue Kategorien funktionieren sofort,
+solange die `category` eines Eintrags zur `id` passt.
 
-## Titel / Name aendern
+## Titel und Untertitel
 
 Oben in `memes.js` den Block `SITE` anpassen:
 
 ```js
 const SITE = {
-  title: "Mein Titel",
-  tagline: "Mein Untertitel",
-  author: "Mein Name",
+  title: "Geschwisterarchiv",
+  tagline: "Dokumentation familiärer Begebenheiten.",
+  author: "Redaktion des Hauses",
 };
 ```
 
@@ -67,16 +65,20 @@ cd ~/Developer/geschwister-memes
 python3 -m http.server 8000
 ```
 
-Dann im Browser: http://localhost:8000
+Browser: http://localhost:8000
+
+## Design
+
+- Editorial- und Archiv-Ästhetik: Serif-Headlines, Haarlinien, viel Weißraum
+- Hell/Dunkel, Einstellung wird lokal gespeichert
+- Vollständig responsiv, Tastaturbedienung, `prefers-reduced-motion`
+- Keine externen Requests (keine Fonts, keine CDNs, kein Analytics)
+- Content-Security-Policy im HTML, HTTPS über GitHub Pages
 
 ## Hosting
 
-Laeuft auf GitHub Pages. Jeder Push auf `main` aktualisiert die Seite.
-URL: `https://<username>.github.io/<repo-name>/`
+GitHub Pages auf Branch `main`. Jeder Push aktualisiert die Seite automatisch.
 
-## Datenschutz
-
-- Keine externen Requests (keine CDNs, keine Google Fonts, kein Analytics)
-- Keine Cookies, kein localStorage ausser der Theme-Auswahl
-- Content-Security-Policy im HTML gesetzt
-- HTTPS kommt automatisch von GitHub Pages
+**Hinweis:** Der Free-Plan erfordert ein öffentliches Repository. Die Seite ist
+damit nur über den Link erreichbar, aber grundsätzlich für alle einsehbar.
+Für echte Zugriffsbeschränkung bräuchte es einen separaten Schutzmechanismus.

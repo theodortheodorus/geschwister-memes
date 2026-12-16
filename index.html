@@ -3,64 +3,72 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="Die inoffizielle Meme-Zentrale der Familie." />
+  <meta name="description" content="Dokumentation familiärer Begebenheiten." />
   <meta name="color-scheme" content="light dark" />
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self';" />
-  <title>Geschwister Memes</title>
+  <title>Geschwisterarchiv</title>
   <link rel="stylesheet" href="style.css" />
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🤪</text></svg>" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' fill='%23111111'/><text x='32' y='44' text-anchor='middle' font-family='Georgia, serif' font-size='36' fill='%23FBFAF7'>G</text></svg>" />
 </head>
 <body>
-  <a class="skip-link" href="#meme-grid">Zum Inhalt springen</a>
+  <a class="skip-link" href="#grid">Zum Inhalt springen</a>
 
-  <header class="site-header">
-    <div class="container">
-      <div class="header-top">
-        <h1 class="logo"><span class="logo-emoji">🤪</span> <span id="site-title">Geschwister Memes</span></h1>
-        <button id="theme-toggle" class="btn-icon" type="button" aria-label="Zwischen hell und dunkel wechseln" title="Theme wechseln">
-          <span class="theme-icon" aria-hidden="true">🌙</span>
+  <header class="masthead">
+    <div class="container masthead-inner">
+      <div class="masthead-brand">
+        <p class="kicker">Privatarchiv · fortlaufend</p>
+        <h1 class="wordmark" id="site-title">Geschwisterarchiv</h1>
+        <p class="deck" id="site-tagline"></p>
+      </div>
+      <div class="masthead-controls">
+        <p class="masthead-meta"><span id="entry-count">0</span> Einträge</p>
+        <button id="theme-toggle" class="text-btn" type="button" aria-label="Zwischen hellem und dunklem Design wechseln">
+          <span class="theme-label">Dunkel</span>
         </button>
       </div>
-      <p class="tagline" id="site-tagline"></p>
-      <p class="stats"><strong id="meme-count">0</strong> Memes und counting…</p>
     </div>
   </header>
 
+  <div class="rule" aria-hidden="true"></div>
+
   <main class="container">
     <section class="toolbar" aria-label="Filter und Aktionen">
-      <div class="filters" id="filters" role="group" aria-label="Kategorien"></div>
-      <button id="random-btn" class="btn btn-primary" type="button">
-        <span aria-hidden="true">🎲</span> Zufälliges Meme
-      </button>
+      <nav class="filters" id="filters" aria-label="Kategorien"></nav>
+      <button id="random-btn" class="outline-btn" type="button">Zufälliger Eintrag</button>
     </section>
 
-    <section class="meme-grid" id="meme-grid" aria-live="polite"></section>
+    <section class="grid" id="grid" aria-live="polite"></section>
 
     <div class="empty-state" id="empty-state" hidden>
-      <div class="empty-emoji" aria-hidden="true">🕳️</div>
-      <h2>Hier ist noch nichts</h2>
-      <p>In dieser Kategorie gibt es (noch) keine Memes.</p>
+      <p class="kicker">Keine Ergebnisse</p>
+      <p class="empty-text">Für diese Kategorie liegt derzeit kein Material vor.</p>
     </div>
   </main>
 
-  <div class="lightbox" id="lightbox" hidden role="dialog" aria-modal="true" aria-label="Meme gross anzeigen">
-    <button class="lightbox-close btn-icon" id="lightbox-close" type="button" aria-label="Schliessen">✕</button>
-    <button class="lightbox-nav lightbox-prev btn-icon" id="lightbox-prev" type="button" aria-label="Vorheriges Meme">‹</button>
+  <div class="lightbox" id="lightbox" hidden role="dialog" aria-modal="true" aria-label="Eintrag vergrößert anzeigen">
+    <div class="lightbox-bar">
+      <p class="kicker" id="lightbox-index"></p>
+      <button class="text-btn" id="lightbox-close" type="button">Schließen</button>
+    </div>
+    <button class="lightbox-nav prev" id="lightbox-prev" type="button" aria-label="Vorheriger Eintrag">Zurück</button>
     <figure class="lightbox-figure">
       <img id="lightbox-img" alt="" />
       <figcaption>
+        <p class="kicker" id="lightbox-category"></p>
         <h2 id="lightbox-title"></h2>
-        <p id="lightbox-caption"></p>
-        <p class="lightbox-meta"><span id="lightbox-category"></span> · <span id="lightbox-date"></span></p>
+        <p class="lightbox-caption" id="lightbox-caption"></p>
+        <p class="lightbox-date" id="lightbox-date"></p>
       </figcaption>
     </figure>
-    <button class="lightbox-nav lightbox-next btn-icon" id="lightbox-next" type="button" aria-label="Nächstes Meme">›</button>
+    <button class="lightbox-nav next" id="lightbox-next" type="button" aria-label="Nächster Eintrag">Weiter</button>
   </div>
+
+  <div class="rule" aria-hidden="true"></div>
 
   <footer class="site-footer">
     <div class="container">
-      <p>Made with 🩷 und zu viel Kaffee · <span id="footer-author"></span></p>
-      <p class="footer-note">Keine Cookies. Kein Tracking. Nur Memes.</p>
+      <p class="footer-line"><span id="footer-author"></span></p>
+      <p class="footer-note">Ohne Cookies. Ohne Tracking. Ohne Werbung.</p>
     </div>
   </footer>
 
